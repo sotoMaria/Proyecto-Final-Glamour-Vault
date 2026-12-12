@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlamourVault | Tienda y Gestión de Maquillaje</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <h1>GlamourVault</h1>
+            <span>Catálogo y Control de Pedidos de Maquillaje</span>
+        </div>
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="tienda">Tienda</button>
+            <button class="tab-btn" data-tab="pedidos">Pedidos (<span id="count-pedidos">0</span>)</button>
+            <button class="tab-btn" data-tab="inventario">Inventario</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="tab-tienda" class="tab-panel active">
+            <div class="toolbar">
+                <input type="text" id="buscador" placeholder="Buscar por nombre, código o tono...">
+                <select id="filtro-categoria">
+                    <option value="TODAS">Todas las categorías</option>
+                    <option value="Rostro">Rostro</option>
+                    <option value="Labios">Labios</option>
+                    <option value="Ojos">Ojos</option>
+                    <option value="Skincare">Skincare</option>
+                    <option value="Accesorios">Accesorios</option>
+                </select>
+            </div>
+
+            <div class="shop-layout">
+                <div id="grid-productos" class="products-grid"></div>
+
+                <aside class="cart-box">
+                    <h2>Pedido Actual</h2>
+                    <div id="lista-carrito" class="cart-items"></div>
+                    <div class="cart-summary">
+                        <div class="row"><span>Subtotal:</span><strong id="subtotal-txt">$0.00</strong></div>
+                        <div class="row"><span>IVA (16%):</span><strong id="iva-txt">$0.00</strong></div>
+                        <div class="row total"><span>Total:</span><strong id="total-txt">$0.00</strong></div>
+                    </div>
+                    <form id="form-pedido" class="checkout-form">
+                        <input type="text" id="cliente-nombre" placeholder="Nombre de la clienta" required>
+                        <input type="text" id="cliente-telefono" placeholder="Teléfono / WhatsApp" required>
+                        <select id="metodo-pago">
+                            <option value="Pago Móvil">Pago Móvil</option>
+                            <option value="Transferencia">Transferencia</option>
+                            <option value="Efectivo Divisas">Efectivo Divisas</option>
+                            <option value="Zelle">Zelle</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Confirmar Pedido y Descargar Recibo</button>
+                    </form>
+                </aside>
+            </div>
+        </section>
+
+        <section id="tab-pedidos" class="tab-panel">
+            <div class="panel-header">
+                <h2>Historial de Pedidos Registrados</h2>
+                <button id="btn-limpiar-pedidos" class="btn-outline">Vaciar Historial</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>N° Pedido</th>
+                            <th>Fecha</th>
+                            <th>Clienta</th>
+                            <th>Teléfono</th>
+                            <th>Método Pago</th>
+                            <th>Artículos</th>
+                            <th>Total</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-pedidos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="tab-inventario" class="tab-panel">
+            <div class="admin-layout">
+                <form id="form-producto" class="admin-form">
+                    <h2 id="titulo-form-prod">Registrar Nuevo Producto</h2>
+                    <input type="hidden" id="prod-id">
+                    <label>Código
+                        <input type="text" id="prod-codigo" placeholder="Ej: GV-009" required>
+                    </label>
+                    <label>Nombre del Producto
+                        <input type="text" id="prod-nombre" placeholder="Ej: Corrector Líquido" required>
+                    </label>
+                    <label>Categoría
+                        <select id="prod-categoria">
+                            <option value="Rostro">Rostro</option>
+                            <option value="Labios">Labios</option>
+                            <option value="Ojos">Ojos</option>
+                            <option value="Skincare">Skincare</option>
+                            <option value="Accesorios">Accesorios</option>
+                        </select>
+                    </label>
+                    <label>Tono / Presentación
+                        <input type="text" id="prod-tono" placeholder="Ej: Claro 01 / 30 ml" required>
+                    </label>
+                    <label>Precio ($)
+                        <input type="number" id="prod-precio" step="0.01" min="0.1" required>
+                    </label>
+                    <label>Stock Disponible
+                        <input type="number" id="prod-stock" min="0" required>
+                    </label>
+                    <label>Vencimiento (AAAA-MM)
+                        <input type="text" id="prod-vencimiento" placeholder="2027-12" required>
+                    </label>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Guardar Producto</button>
+                        <button type="button" id="btn-cancelar-edicion" class="btn-outline">Cancelar</button>
+                    </div>
+                </form>
+
+                <div class="table-wrap">
+                    <div class="panel-header">
+                        <h2>Control de Stock</h2>
+                        <button id="btn-restaurar-datos" class="btn-outline">Restaurar Catálogo Base</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Tono</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Vence</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-inventario"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script src="app.js"></script>
+</body>
+</html>

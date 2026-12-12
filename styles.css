@@ -1,0 +1,376 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #fdf8fa;
+    color: #2d1f27;
+}
+
+.topbar {
+    background: #5b233d;
+    color: #fff;
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.brand h1 {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.brand span {
+    font-size: 0.85rem;
+    color: #f3cfe0;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.tab-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tab-btn.active {
+    background: #fff;
+    color: #5b233d;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 22px auto;
+    padding: 0 18px;
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.toolbar input,
+.toolbar select,
+.checkout-form input,
+.checkout-form select,
+.admin-form input,
+.admin-form select {
+    padding: 9px 12px;
+    border: 1px solid #dcc4cf;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    background: #fff;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 220px;
+}
+
+.shop-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+    align-items: start;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #edd9e2;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge {
+    display: inline-block;
+    background: #f8e5ee;
+    color: #7c2d52;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+}
+
+.card h3 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.meta {
+    font-size: 0.84rem;
+    color: #6b525f;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #5b233d;
+}
+
+.stock-ok {
+    font-size: 0.8rem;
+    color: #1f6f43;
+    font-weight: 600;
+}
+
+.stock-low {
+    font-size: 0.8rem;
+    color: #b45309;
+    font-weight: 600;
+}
+
+.stock-out {
+    font-size: 0.8rem;
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #8c2f5b;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+}
+
+.btn-primary:disabled {
+    background: #c7b4bd;
+    cursor: not-allowed;
+}
+
+.btn-outline {
+    background: #fff;
+    color: #5b233d;
+    border: 1px solid #8c2f5b;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-danger {
+    background: #b91c1c;
+    color: #fff;
+    border: none;
+    padding: 5px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.btn-edit {
+    background: #374151;
+    color: #fff;
+    border: none;
+    padding: 5px 9px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.cart-box {
+    background: #fff;
+    border: 1px solid #edd9e2;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.cart-box h2 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f1e3ea;
+    padding-bottom: 8px;
+}
+
+.cart-items {
+    max-height: 250px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fdf6f9;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.qty-btn {
+    background: #e9d1dc;
+    border: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.cart-summary {
+    border-top: 1px solid #f1e3ea;
+    padding-top: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cart-summary .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+}
+
+.cart-summary .total {
+    font-size: 1.05rem;
+    color: #5b233d;
+}
+
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 10px;
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.admin-form {
+    background: #fff;
+    border: 1px solid #edd9e2;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.table-wrap {
+    background: #fff;
+    border: 1px solid #edd9e2;
+    border-radius: 10px;
+    padding: 14px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+th, td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #f2e4eb;
+    text-align: left;
+}
+
+th {
+    background: #faf0f5;
+    color: #5b233d;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #2d1f27;
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+@media (max-width: 880px) {
+    .shop-layout, .admin-layout {
+        grid-template-columns: 1fr;
+    }
+}

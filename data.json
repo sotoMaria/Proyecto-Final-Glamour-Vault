@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "codigo": "GV-001",
+    "nombre": "Base Liquida Cobertura Mate",
+    "categoria": "Rostro",
+    "tono": "Beige Natural 03",
+    "precio": 18.5,
+    "stock": 14,
+    "vencimiento": "2027-08"
+  },
+  {
+    "id": 2,
+    "codigo": "GV-002",
+    "nombre": "Labial Velvet Larga Duracion",
+    "categoria": "Labios",
+    "tono": "Rosa Nude 12",
+    "precio": 9.0,
+    "stock": 22,
+    "vencimiento": "2027-05"
+  },
+  {
+    "id": 3,
+    "codigo": "GV-003",
+    "nombre": "Paleta de Sombras Sunset Glow",
+    "categoria": "Ojos",
+    "tono": "12 Tonos Calidos",
+    "precio": 24.0,
+    "stock": 8,
+    "vencimiento": "2028-01"
+  },
+  {
+    "id": 4,
+    "codigo": "GV-004",
+    "nombre": "Rubor Compacto Sedoso",
+    "categoria": "Rostro",
+    "tono": "Durazno Suave 02",
+    "precio": 11.5,
+    "stock": 16,
+    "vencimiento": "2027-11"
+  },
+  {
+    "id": 5,
+    "codigo": "GV-005",
+    "nombre": "Mascara de Pestanas Volumen Extremo",
+    "categoria": "Ojos",
+    "tono": "Negro Intenso",
+    "precio": 13.0,
+    "stock": 19,
+    "vencimiento": "2027-04"
+  },
+  {
+    "id": 6,
+    "codigo": "GV-006",
+    "nombre": "Serum Hidratante Acido Hialuronico",
+    "categoria": "Skincare",
+    "tono": "30 ml",
+    "precio": 21.0,
+    "stock": 10,
+    "vencimiento": "2027-09"
+  },
+  {
+    "id": 7,
+    "codigo": "GV-007",
+    "nombre": "Set de Brochas Profesionales x8",
+    "categoria": "Accesorios",
+    "tono": "Rose Gold",
+    "precio": 26.5,
+    "stock": 6,
+    "vencimiento": "N/A"
+  },
+  {
+    "id": 8,
+    "codigo": "GV-008",
+    "nombre": "Brillo Labial Hidratante Glossy",
+    "categoria": "Labios",
+    "tono": "Cristal Shimmer",
+    "precio": 8.5,
+    "stock": 25,
+    "vencimiento": "2027-06"
+  }
+]
